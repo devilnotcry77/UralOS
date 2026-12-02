@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+marker="$HOME/.local/share/uralos/desktop-initialized"
+[[ ! -e "$marker" ]] || exit 0
+plasma-apply-wallpaperimage /usr/share/wallpapers/UralOS/contents/images/2560x1440.png
+mkdir -p "$(dirname "$marker")"
+touch "$marker"

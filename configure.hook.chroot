@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y wine32:i386
+apt-get install -y -t trixie-backports waydroid
+systemctl enable apparmor.service unattended-upgrades.service
+ufw default deny incoming
+ufw default allow outgoing
+sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+systemctl enable ufw.service
+# Keep the underlying Debian package identity intact.
+printf 'UralOS 1.0 Mountain (Debian 13)\n' > /etc/uralos-release
+printf 'UralOS 1.0 Mountain \\n \\l\n' > /etc/issue

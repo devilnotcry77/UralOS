@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=UralOS Desktop Setup
+Exec=uralos-first-desktop
+OnlyShowIn=KDE;

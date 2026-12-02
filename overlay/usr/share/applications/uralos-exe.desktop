@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=UralOS Windows Apps
+Name[ru]=Запуск Windows-приложений
+Exec=uralos-exe %f
+Icon=application-x-ms-dos-executable
+Terminal=false
+Categories=Utility;
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/x-msi;application/vnd.microsoft.portable-executable;

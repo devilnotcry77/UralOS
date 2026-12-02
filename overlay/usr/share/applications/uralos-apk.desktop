@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=UralOS Android Apps
+Name[ru]=Установка Android-приложений
+Exec=uralos-apk %f
+Icon=system-software-install
+Terminal=false
+Categories=Utility;
+MimeType=application/vnd.android.package-archive;

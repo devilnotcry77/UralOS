@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+[[ $EUID -ne 0 ]] || exit 1
+f=${1:-$(zenity --file-selection --title='Выберите APK')}
+[[ -f "$f" && ${f,,} == *.apk ]] || exit 1
+zenity --question --title='UralOS — Android' --text='Установить доверенный APK? Android должен быть предварительно настроен и запущен.' || exit 0
+waydroid app install "$(realpath "$f")"

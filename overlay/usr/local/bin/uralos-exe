@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+[[ $EUID -ne 0 ]] || exit 1
+f=${1:-$(zenity --file-selection --title='Выберите EXE или MSI')}
+[[ -f "$f" ]] || exit 1
+f=$(realpath "$f")
+zenity --question --title='UralOS — Windows' --text='Запускать только доверенные файлы. Wine не является песочницей. Продолжить?' || exit 0
+key=$(sha256sum < "$f" | cut -c1-24)
+export WINEPREFIX="$HOME/.local/share/uralos/wine/$key"
+mkdir -p "$WINEPREFIX"
+case ${f,,} in *.msi) exec wine msiexec /i "$f";; *.exe) exec wine "$f";; *) exit 1;; esac
