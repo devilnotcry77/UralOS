@@ -1,0 +1,45 @@
+name: Build UralOS ISO
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost
+          df -h
+      - name: Build in Debian 13
+        run: |
+          docker run --rm --privileged -v "$GITHUB_WORKSPACE:/src" -w /src debian:13 bash -c 'export DEBIAN_FRONTEND=noninteractive; bash build.sh'
+      - name: Prepare ISO and checksum
+        run: |
+          mkdir -p dist
+          sudo chown -R "$(id -u):$(id -g)" work
+          iso=$(find work -maxdepth 1 -type f -name '*.iso' -print -quit)
+          test -n "$iso"
+          mv "$iso" dist/UralOS-1.0-amd64.iso
+          cd dist
+          sha256sum UralOS-1.0-amd64.iso > SHA256SUMS
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: UralOS-1.0-amd64
+          path: dist/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: work/build.log
+          retention-days: 7
+          if-no-files-found: ignore
